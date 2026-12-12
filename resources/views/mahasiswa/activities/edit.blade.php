@@ -1,58 +1,92 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            Edit Pengajuan Kegiatan
-        </h2>
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+                <span class="inline-block bg-black text-white px-2.5 py-0.5 font-mono-code text-[11px] font-bold uppercase tracking-wider mb-1">
+                    MAHASISWA // FORM EDIT
+                </span>
+                <h2 class="font-display text-2xl sm:text-3xl uppercase tracking-tight text-black">
+                    EDIT PENGAJUAN KEGIATAN
+                </h2>
+            </div>
+
+            <a href="{{ route('mahasiswa.activities.index') }}"
+               class="brutal-btn bg-white text-black px-4 py-2.5 font-mono-code text-xs font-extrabold uppercase tracking-wider inline-flex items-center gap-2 self-start sm:self-auto">
+                <span>← KEMBALI KE DAFTAR</span>
+            </a>
+        </div>
     </x-slot>
 
-    <div class="py-12">
-        <div class="max-w-3xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white p-6 rounded-lg shadow-sm">
-                <form action="{{ route('mahasiswa.activities.update', $activity) }}" method="POST" enctype="multipart/form-data" class="space-y-4">
+    <div class="py-10">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="brutal-box-lg bg-white overflow-hidden">
+                <!-- Strip Header Form -->
+                <div class="bg-[#7C3AED] text-white px-6 py-4 border-b-2 border-black flex items-center justify-between">
+                    <span class="font-mono-code text-xs font-extrabold uppercase tracking-wider">
+                        FORMULIR PEMBARUAN BERKAS SKPI
+                    </span>
+                    <span class="bg-[#A3E635] text-black border-2 border-black px-2.5 py-0.5 font-mono-code text-[10px] font-extrabold uppercase">
+                        MODE EDIT
+                    </span>
+                </div>
+
+                <form action="{{ route('mahasiswa.activities.update', $activity) }}" method="POST" enctype="multipart/form-data" class="p-6 sm:p-8 space-y-6">
                     @csrf
                     @method('PUT')
 
+                    <!-- Nama Kegiatan -->
                     <div>
-                        <label class="block text-sm font-medium text-gray-700">Nama Kegiatan / Prestasi</label>
+                        <label class="block font-mono-code text-xs font-extrabold uppercase tracking-wider text-black mb-2">
+                            NAMA KEGIATAN / PRESTASI <span class="text-[#FF7A9E]">*</span>
+                        </label>
                         <input type="text" name="title" value="{{ old('title', $activity->title) }}" required
-                            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                               placeholder="Contoh: Juara 1 Hackathon Nasional 2026"
+                               class="w-full bg-white border-2 border-black px-4 py-3 text-sm font-medium text-black focus:outline-none focus:bg-[#F7F796]/30 focus:shadow-[4px_4px_0px_#000] transition">
+                        @error('title')
+                            <p class="mt-1.5 font-mono-code text-xs font-bold text-red-600">{{ $message }}</p>
+                        @enderror
                     </div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Kategori & Tanggal -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
-                            <label class="block text-sm font-medium text-gray-700">Kategori</label>
+                            <label class="block font-mono-code text-xs font-extrabold uppercase tracking-wider text-black mb-2">
+                                KATEGORI KEGIATAN <span class="text-[#FF7A9E]">*</span>
+                            </label>
                             <select name="category" required
-                                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                                    class="w-full bg-white border-2 border-black px-4 py-3 text-sm font-bold text-black focus:outline-none focus:bg-[#F7F796]/30 focus:shadow-[4px_4px_0px_#000] transition">
                                 @foreach(['Lomba / Prestasi', 'Organisasi', 'Pengabdian Masyarakat', 'Seminar / Workshop'] as $cat)
-                                    <option value="{{ $cat }}" @selected($activity->category === $cat)>{{ $cat }}</option>
+                                    <option value="{{ $cat }}" @selected(old('category', $activity->category) ===$cat)>
+                                        {{ $cat }}
+                                    </option>
                                 @endforeach
                             </select>
+                            @error('category')
+                                <p class="mt-1.5 font-mono-code text-xs font-bold text-red-600">{{ $message }}</p>
+                            @enderror
                         </div>
+
                         <div>
-                            <label class="block text-sm font-medium text-gray-700">Tanggal Pelaksanaan</label>
+                            <label class="block font-mono-code text-xs font-extrabold uppercase tracking-wider text-black mb-2">
+                                TANGGAL PELAKSANAAN <span class="text-[#FF7A9E]">*</span>
+                            </label>
                             <input type="date" name="activity_date" value="{{ old('activity_date', $activity->activity_date) }}" required
-                                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                                   class="w-full bg-white border-2 border-black px-4 py-3 font-mono-code text-sm font-bold text-black focus:outline-none focus:bg-[#F7F796]/30 focus:shadow-[4px_4px_0px_#000] transition">
+                            @error('activity_date')
+                                <p class="mt-1.5 font-mono-code text-xs font-bold text-red-600">{{ $message }}</p>
+                            @enderror
                         </div>
                     </div>
 
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700">Ganti Lampiran ACC Prodi (Opsional, PDF/JPG/PNG Max 2MB)</label>
+                    <!-- Upload Lampiran -->
+                    <div class="bg-zinc-100 border-2 border-black p-4">
+                        <label class="block font-mono-code text-xs font-extrabold uppercase tracking-wider text-black mb-2">
+                            GANTI LAMPIRAN ACC PRODI (OPSIONAL)
+                        </label>
                         <input type="file" name="attachment" accept=".pdf,.jpg,.jpeg,.png"
-                            class="mt-1 block w-full text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700">
-                    </div>
-
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700">Keterangan Singkat</label>
-                        <textarea name="description" rows="2"
-                            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">{{ old('description', $activity->description) }}</textarea>
-                    </div>
-
-                    <div class="flex justify-end space-x-3">
-                        <a href="{{ route('mahasiswa.activities.index') }}" class="px-4 py-2 bg-gray-200 text-gray-700 text-sm font-semibold rounded-md">Batal</a>
-                        <button type="submit" class="px-4 py-2 bg-indigo-600 text-white text-sm font-semibold rounded-md hover:bg-indigo-700">Simpan Perubahan</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-</x-app-layout>
+                               class="block w-full font-mono-code text-xs text-black file:mr-4 file:py-2.5 file:px-4 file:border-2 file:border-black file:font-mono-code file:text-xs file:font-extrabold file:uppercase file:bg-[#F7F796] file:text-black hover:file:bg-[#A3E635] file:cursor-pointer">
+                        <p class="mt-2 font-mono-code text-[11px] text-zinc-600">
+                            Format: PDF, JPG, JPEG, atau PNG (Maks. 2MB). Kosongkan jika tidak ingin mengganti berkas lama.
+                        </p>
+                        @error('attachment')
+                            <p class="mt-1

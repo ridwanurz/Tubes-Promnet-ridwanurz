@@ -1,82 +1,106 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex justify-between items-center">
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                Verifikasi Kegiatan Mahasiswa
-            </h2>
-            <a href="{{ route('admin.dashboard') }}" class="text-sm text-indigo-600 hover:text-indigo-900">
-                ← Kembali ke Dashboard
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+                <span class="inline-block bg-black text-white px-2.5 py-0.5 font-mono-code text-[11px] font-bold uppercase tracking-wider mb-1">
+                    ADMIN PRODI // VALIDASI BERKAS
+                </span>
+                <h2 class="font-display text-2xl sm:text-3xl uppercase tracking-tight text-black">
+                    VERIFIKASI KEGIATAN MAHASISWA
+                </h2>
+            </div>
+
+            <a href="{{ route('admin.dashboard') }}"
+               class="brutal-btn bg-white text-black px-4 py-2.5 font-mono-code text-xs font-extrabold uppercase tracking-wider inline-flex items-center gap-2 self-start sm:self-auto">
+                <span>← KEMBALI KE DASHBOARD</span>
             </a>
         </div>
     </x-slot>
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
+    <div class="py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+
+            <!-- Alert Sukses -->
             @if (session('success'))
-                <div class="bg-emerald-100 border border-emerald-400 text-emerald-700 px-4 py-3 rounded">
-                    {{ session('success') }}
+                <div class="brutal-box bg-[#A3E635] text-black px-5 py-4 flex items-center gap-3">
+                    <span class="bg-black text-[#A3E635] px-2.5 py-1 font-mono-code text-xs font-extrabold uppercase">
+                        TERUPDATE
+                    </span>
+                    <span class="font-mono-code text-xs sm:text-sm font-bold">
+                        {{ session('success') }}
+                    </span>
                 </div>
             @endif
 
-            <div class="bg-white p-6 rounded-lg shadow-sm overflow-x-auto">
-                <h3 class="text-lg font-bold text-gray-900 mb-4">Daftar Pengajuan Mahasiswa</h3>
-                <table class="min-w-full divide-y divide-gray-200 text-sm">
-                    <thead class="bg-gray-50">
-                        <tr>
-                            <th class="px-4 py-3 text-left font-medium text-gray-500">Mahasiswa</th>
-                            <th class="px-4 py-3 text-left font-medium text-gray-500">Kegiatan</th>
-                            <th class="px-4 py-3 text-left font-medium text-gray-500">Lampiran ACC</th>
-                            <th class="px-4 py-3 text-left font-medium text-gray-500">Status & Poin</th>
-                            <th class="px-4 py-3 text-right font-medium text-gray-500">Verifikasi</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-gray-200">
-                        @forelse ($activities as $activity)
-                            <tr>
-                                <td class="px-4 py-3 font-medium text-gray-900">{{ $activity->user->name }}</td>
-                                <td class="px-4 py-3 text-gray-900">
-                                    {{ $activity->title }}
-                                    <p class="text-xs text-gray-500">{{ $activity->category }} • {{ \Carbon\Carbon::parse($activity->activity_date)->format('d M Y') }}</p>
-                                </td>
-                                <td class="px-4 py-3">
-                                    @if($activity->attachment)
-                                        <a href="{{ asset('storage/' . $activity->attachment) }}" target="_blank" class="px-2.5 py-1 bg-indigo-50 text-indigo-700 rounded text-xs font-semibold hover:bg-indigo-100">Cek Lampiran</a>
-                                    @else
-                                        <span class="text-xs text-gray-400">Tidak ada</span>
-                                    @endif
-                                </td>
-                                <td class="px-4 py-3">
-                                    @if ($activity->status === 'approved')
-                                        <span class="px-2 py-1 text-xs font-semibold rounded bg-emerald-100 text-emerald-800">Disetujui (+{{ $activity->points }} Poin)</span>
-                                    @elseif ($activity->status === 'rejected')
-                                        <span class="px-2 py-1 text-xs font-semibold rounded bg-red-100 text-red-800">Ditolak</span>
-                                    @else
-                                        <span class="px-2 py-1 text-xs font-semibold rounded bg-amber-100 text-amber-800">Pending</span>
-                                    @endif
-                                </td>
-                                <td class="px-4 py-3 text-right space-x-2">
-                                    <form action="{{ route('admin.activities.verify', $activity) }}" method="POST" class="inline">
-                                        @csrf
-                                        @method('PATCH')
-                                        <input type="hidden" name="status" value="approved">
-                                        <button type="submit" class="px-3 py-1 bg-emerald-600 text-white text-xs font-semibold rounded hover:bg-emerald-700">Setujui</button>
-                                    </form>
-                                    <form action="{{ route('admin.activities.verify', $activity) }}" method="POST" class="inline">
-                                        @csrf
-                                        @method('PATCH')
-                                        <input type="hidden" name="status" value="rejected">
-                                        <button type="submit" class="px-3 py-1 bg-red-600 text-white text-xs font-semibold rounded hover:bg-red-700">Tolak</button>
-                                    </form>
-                                </td>
+            <!-- Tabel Daftar Pengajuan Mahasiswa -->
+            <div class="brutal-box-lg bg-white overflow-hidden">
+                <div class="bg-[#7C3AED] text-white px-6 py-4 border-b-2 border-black flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="font-display text-lg sm:text-xl uppercase tracking-tight">
+                        DAFTAR PENGAJUAN MAHASISWA
+                    </h3>
+                    <span class="bg-[#F7F796] text-black border-2 border-black px-2.5 py-0.5 font-mono-code text-[11px] font-extrabold uppercase">
+                        TOTAL: {{ $activities->count() }} PENGAJUAN
+                    </span>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="min-w-full border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-[#F7F796] border-b-2 border-black font-mono-code text-xs font-extrabold uppercase text-black">
+                                <th class="px-5 py-3.5 text-left border-r-2 border-black">MAHASISWA</th>
+                                <th class="px-5 py-3.5 text-left border-r-2 border-black">KEGIATAN</th>
+                                <th class="px-5 py-3.5 text-left border-r-2 border-black">LAMPIRAN ACC</th>
+                                <th class="px-5 py-3.5 text-left border-r-2 border-black">STATUS & POIN</th>
+                                <th class="px-5 py-3.5 text-right">VERIFIKASI</th>
                             </tr>
-                        @empty
-                            <tr>
-                                <td colspan="5" class="px-4 py-6 text-center text-gray-500">Belum ada pengajuan kegiatan dari mahasiswa.</td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-</x-app-layout>
+                        </thead>
+                        <tbody class="divide-y-2 divide-black">
+                            @forelse ($activities as$activity)
+                                <tr class="hover:bg-zinc-50 transition">
+                                    <!-- Nama Mahasiswa -->
+                                    <td class="px-5 py-4 border-r-2 border-black">
+                                        <div class="font-bold text-black text-base">{{ $activity->user->name }}</div>
+                                        <span class="inline-block mt-1 bg-zinc-200 border border-black px-2 py-0.5 font-mono-code text-[10px] font-bold uppercase text-black">
+                                            MAHASISWA
+                                        </span>
+                                    </td>
+
+                                    <!-- Detail Kegiatan -->
+                                    <td class="px-5 py-4 border-r-2 border-black">
+                                        <div class="font-bold text-black text-base">{{ $activity->title }}</div>
+                                        <p class="mt-1 font-mono-code text-xs text-zinc-600">
+                                            {{ $activity->category }} • {{ \Carbon\Carbon::parse($activity->activity_date)->format('d M Y') }}
+                                        </p>
+                                    </td>
+
+                                    <!-- Lampiran ACC -->
+                                    <td class="px-5 py-4 border-r-2 border-black">
+                                        @if($activity->attachment)
+                                            <a href="{{ asset('storage/' . $activity->attachment) }}" target="_blank"
+                                               class="brutal-btn bg-white text-black px-3 py-1.5 font-mono-code text-[11px] font-extrabold uppercase inline-block">
+                                                CEK LAMPIRAN ↗
+                                            </a>
+                                        @else
+                                            <span class="font-mono-code text-xs text-zinc-400">TIDAK ADA</span>
+                                        @endif
+                                    </td>
+
+                                    <!-- Status & Poin -->
+                                    <td class="px-5 py-4 border-r-2 border-black">
+                                        @if ($activity->status === 'approved')
+                                            <span class="inline-block bg-[#A3E635] text-black border-2 border-black px-2.5 py-1 font-mono-code text-[11px] font-extrabold uppercase">
+                                                DISETUJUI (+{{ $activity->points }} POIN)
+                                            </span>
+                                        @elseif ($activity->status === 'rejected')
+                                            <span class="inline-block bg-[#FF7A9E] text-black border-2 border-black px-2.5 py-1 font-mono-code text-[11px] font-extrabold uppercase">
+                                                DITOLAK
+                                            </span>
+                                        @else
+                                            <span class="inline-block bg-[#F7F796] text-black border-2 border-black px-2.5 py-1 font-mono-code text-[11px] font-extrabold uppercase">
+                                                PENDING
+                                            </span>
+                                        @endif
+                                    </td>
+
+                                    <!-- Tombol Verifikasi -->
+                                    <td class="px-5 py-4 text-right">

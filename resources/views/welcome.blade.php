@@ -43,7 +43,7 @@
         <div class="bg-grid-pattern p-8 sm:p-12 lg:p-14 border-b-2 lg:border-b-0 lg:border-r-2 border-black flex flex-col justify-between">
             <div>
                 <span class="inline-block bg-[#7C3AED] text-white border-2 border-black px-3 py-1 font-mono-code text-xs font-bold uppercase tracking-wider">
-                    PORTAL RESMI // GRID
+                    PORTAL RESMI GRID
                 </span>
 
                 <h1 class="mt-6 font-display text-4xl sm:text-5xl xl:text-6xl leading-[1.05] tracking-tight uppercase text-black">
@@ -66,13 +66,23 @@
                 </div>
             </div>
 
-            <div class="mt-12 pt-6">
-                <p class="font-mono-code text-[11px] font-bold uppercase tracking-wider text-black mb-2">MODUL TERHUBUNG</p>
-                <div class="flex gap-2.5">
-                    <span class="w-9 h-9 border-2 border-black bg-[#7C3AED] text-white flex items-center justify-center font-mono-code text-xs font-bold">01</span>
-                    <span class="w-9 h-9 border-2 border-black bg-[#7C3AED] text-white flex items-center justify-center font-mono-code text-xs font-bold">02</span>
-                    <span class="w-9 h-9 border-2 border-black bg-[#7C3AED] text-white flex items-center justify-center font-mono-code text-xs font-bold">03</span>
-                    <span class="w-9 h-9 border-2 border-black bg-[#7C3AED] text-white flex items-center justify-center font-mono-code text-xs font-bold">04</span>
+        <div class="mt-12 pt-6">
+                <p class="font-mono-code text-[11px] font-bold uppercase tracking-wider text-black mb-2">KANAL RESMI & SOSMED</p>
+            <div class="flex flex-wrap gap-2.5">
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+                       class="brutal-btn bg-[#FF7A9E] text-black px-4 py-2 font-mono-code text-xs font-extrabold uppercase tracking-wider">
+                        INSTAGRAM ↗
+                    </a>
+
+                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer"
+                       class="brutal-btn bg-[#7C3AED] text-white px-4 py-2 font-mono-code text-xs font-extrabold uppercase tracking-wider">
+                        LINKEDIN ↗
+                    </a>
+
+                    <a href="https://kemakom.org" target="_blank" rel="noopener noreferrer"
+                       class="brutal-btn bg-[#A3E635] text-black px-4 py-2 font-mono-code text-xs font-extrabold uppercase tracking-wider">
+                        KEMAKOM ↗
+                    </a>
                 </div>
             </div>
         </div>
@@ -80,9 +90,8 @@
         <!-- Kanan: Panel Pink + Foto + Code Block Ungu -->
         <div class="bg-[#FF7A9E] p-8 sm:p-12 flex flex-col justify-center items-center gap-6">
             <div class="w-full max-w-md brutal-box-lg bg-white overflow-hidden">
-                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80"
-                     alt="Mahasiswa dan Alumni GRID"
-                     class="w-full h-56 sm:h-64 object-cover">
+                <img :src="current.img" :alt="current.alt"
+                    class="w-full h-64 object-cover border-2 border-black transition-opacity duration-200">
             </div>
 
             <div class="w-full max-w-md brutal-box-lg bg-[#7C3AED] p-5 text-white font-mono-code text-xs sm:text-sm leading-relaxed">
@@ -288,38 +297,43 @@
                 active: 0,
                 items: [
                     {
-                        title: 'KOMPETISI & HACKATHON NASIONAL',
-                        badge: 'PRESTASI // LOMBA',
-                        desc: 'Ajang adu cepat solusi teknologi nasional, Capture The Flag (CTF), dan competitive programming dengan bobot poin SKPI tertinggi.',
-                        img: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=900&q=80',
-                        tags: ['SKPI +30', 'HACKATHON', 'NASIONAL']
+                        title: 'DINAMIK COMPETITIVE PROGRAMMING',
+                        badge: 'LOMBA',
+                        desc: 'Ajang menyelesaikan soal logika, matematika, dan algoritma menggunakan kode program dalam batas waktu dan memori tertentu. Fokus utamanya adalah merancang algoritma yang tepat lalu menerjemahkannya menjadi kode yang cepat dan akurat.',
+                        img: "{{ asset('images/cp.jpg') }}",
+                        alt: 'Mahasiswa sedang mengikuti lomba Competitive Programming',
+                        tags: ['SKPI +30', 'DCP', 'NASIONAL']
                     },
                     {
-                        title: 'LABORATORIUM KOMPUTASI & RISET AI',
-                        badge: 'FASILITAS // LAB',
+                        title: 'TOUR FASILITAS LAB & TEKNOLOGI',
+                        badge: 'FASILITAS LAB',
                         desc: 'Ruang kerja riset terapan, rekayasa perangkat lunak, dan pengembangan sistem cerdas untuk mendukung skripsi maupun proyek kolaborasi dosen.',
-                        img: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=900&q=80',
+                        img: "{{ asset('images/lab.jpg') }}",
+                        alt: 'Mahasiswa sedang melakukan tour fasilitas lab dan teknologi',
                         tags: ['FASILITAS LAB', 'RISET AI', 'SOFTWARE']
                     },
                     {
-                        title: 'KEPENGURUSAN HIMPUNAN (KEMAKOM)',
-                        badge: 'ORGANISASI // KAMPUS',
-                        desc: 'Wadah kepemimpinan mahasiswa Ilmu Komputer dalam merancang program kerja, pelatihan teknis, dan kepanitiaan skala fakultas maupun nasional.',
-                        img: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=900&q=80',
+                        title: 'KEPENGURUSAN HIMPUNAN',
+                        badge: 'ORGANISASI KAMPUS',
+                        desc: 'Wadah kepemimpinan mahasiswa Ilmu Komputer dan Pendidikan Ilmu Komputer dalam merancang program kerja, pelatihan teknis, dan kepanitiaan skala Fakultas maupun skala Universitas.',
+                        img: "{{ asset('images/wisgel.jpeg') }}",
+                        alt: 'Mahasiswa sedang mengikuti kepengurusan himpunan',
                         tags: ['SKPI +20', 'KEMAKOM', 'LEADERSHIP']
                     },
                     {
-                        title: 'SEMINAR TEKNOLOGI & TECH TALK ALUMNI',
-                        badge: 'SEMINAR // NETWORKING',
+                        title: 'SEMINAR TALK WITH ALUMNI',
+                        badge: 'SEMINAR & NETWORKING',
                         desc: 'Sesi berbagi pengalaman karier, bedah arsitektur software, dan persiapan masuk industri teknologi langsung bersama para alumni.',
-                        img: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80',
+                        img: "{{ asset('images/seminar.jpg') }}",
+                        alt: 'Mahasiswa sedang mengikuti seminar talk with alumni',
                         tags: ['SKPI +15', 'TECH TALK', 'ALUMNI']
                     },
                     {
-                        title: 'PENGABDIAN MASYARAKAT & DESA DIGITAL',
-                        badge: 'PENGABDIAN // SOSIAL',
+                        title: 'PENGABDIAN PADA MASYARAKAT',
+                        badge: 'PENGABDIAN SOSIAL',
                         desc: 'Implementasi sistem informasi, pelatihan literasi digital, dan pendampingan transformasi teknologi bagi UMKM serta sekolah binaan.',
-                        img: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=900&q=80',
+                        img: "{{ asset('images/p2m.jpg') }}",
+                        alt: 'Mahasiswa sedang melakukan pengabdian pada masyarakat',
                         tags: ['SKPI +25', 'PENGABDIAN', 'DAMPAK NYATA']
                     }
                 ],
