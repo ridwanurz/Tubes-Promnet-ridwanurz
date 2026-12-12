@@ -5,52 +5,59 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ config('app.name', 'SIKMA') }} - Portal Akademik</title>
+        <title>GRID — Portal Autentikasi</title>
 
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans text-slate-900 antialiased bg-slate-100">
+    <body class="bg-grid-pattern text-black antialiased selection:bg-[#A3E635] selection:text-black">
         <div class="min-h-screen flex flex-col justify-center items-center p-4 sm:p-6">
-            <div class="w-full max-w-4xl bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden grid grid-cols-1 md:grid-cols-2">
+            <div class="w-full max-w-4xl brutal-box-lg bg-white overflow-hidden grid grid-cols-1 md:grid-cols-2">
                 
-                <!-- Panel Kiri: Identitas Kampus & SIKMA -->
-                <div class="hidden md:flex flex-col justify-between bg-gradient-to-br from-blue-700 via-blue-800 to-slate-900 p-10 text-white">
+                <!-- Panel Kiri: Ungu Electric Violet -->
+                <div class="bg-[#7C3AED] p-8 sm:p-10 text-white border-b-2 md:border-b-0 md:border-r-2 border-black flex flex-col justify-between">
                     <div>
-                        <a href="{{ url('/') }}" class="inline-flex items-center space-x-3">
-                            <div class="w-10 h-10 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center font-extrabold text-xl">
-                                S
-                            </div>
-                            <span class="font-bold text-xl tracking-tight">SIKMA</span>
-                        </a>
-                        <h2 class="mt-10 text-2xl font-bold leading-snug">
-                            Sistem Informasi Kemahasiswaan & Alumni
+                        <div class="flex items-center justify-between">
+                            <a href="{{ url('/') }}" class="bg-[#A3E635] text-black border-2 border-black px-3.5 py-1.5 font-display text-lg uppercase">
+                                GRID
+                            </a>
+                            <span class="bg-white text-black border-2 border-black px-2.5 py-1 font-mono-code text-[11px] font-bold uppercase">
+                                AUTH // PORTAL
+                            </span>
+                        </div>
+
+                        <h2 class="mt-8 font-display text-2xl sm:text-3xl uppercase leading-tight">
+                            GRID // PORTAL KEMAHASISWAAN & ALUMNI
                         </h2>
-                        <p class="mt-3 text-sm text-blue-100 leading-relaxed">
-                            Satu portal terpadu untuk pencatatan portofolio prestasi, verifikasi poin SKPI prodi, dan pemetaan Tracer Study lulusan.
+                        <p class="mt-4 text-sm text-purple-100 leading-relaxed">
+                            Gerbang akses tunggal untuk pengajuan poin SKPI, validasi berkas akademik, dan pemetaan alumni.
                         </p>
                     </div>
 
-                    <div class="space-y-2 text-xs text-blue-200 border-t border-white/15 pt-6">
-                        <p class="font-semibold text-white">Akses Multi-Peran:</p>
-                        <p>• Mahasiswa — Pengajuan Kegiatan & Poin</p>
-                        <p>• Alumni — Pembaruan Tracer Study</p>
-                        <p>• Admin — Verifikasi Berkas & Rekap</p>
+                    <div class="mt-10 pt-6 border-t-2 border-black space-y-2.5">
+                        <p class="font-mono-code text-[11px] font-bold uppercase tracking-wider">HAK AKSES TERSEDIA:</p>
+                        
+                        <div class="brutal-box bg-[#A3E635] text-black px-3.5 py-2 flex justify-between items-center font-mono-code text-xs font-bold">
+                            <span>[01] MAHASISWA</span>
+                            <span>SKPI & PRESTASI</span>
+                        </div>
+
+                        <div class="brutal-box bg-white text-black px-3.5 py-2 flex justify-between items-center font-mono-code text-xs font-bold">
+                            <span>[02] ALUMNI</span>
+                            <span>TRACER STUDY</span>
+                        </div>
+
+                        <div class="brutal-box bg-[#FF7A9E] text-black px-3.5 py-2 flex justify-between items-center font-mono-code text-xs font-bold">
+                            <span>[03] ADMIN</span>
+                            <span>VERIFIKASI PRODI</span>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Panel Kanan: Form Autentikasi -->
-                <div class="p-8 sm:p-10 flex flex-col justify-center">
-                    <div class="md:hidden mb-6 flex items-center justify-between">
-                        <a href="{{ url('/') }}" class="flex items-center space-x-2">
-                            <div class="w-8 h-8 rounded-lg bg-blue-700 text-white font-bold flex items-center justify-center">S</div>
-                            <span class="font-bold text-lg text-slate-900">SIKMA</span>
-                        </a>
-                        <a href="{{ url('/') }}" class="text-xs text-blue-700 hover:underline">← Beranda</a>
-                    </div>
-
-                    <div class="hidden md:flex justify-end mb-4">
-                        <a href="{{ url('/') }}" class="text-xs font-medium text-slate-500 hover:text-blue-700 transition">
-                            ← Kembali ke Beranda
+                <div class="bg-white p-8 sm:p-10 flex flex-col justify-center">
+                    <div class="mb-6">
+                        <a href="{{ url('/') }}" class="font-mono-code text-xs font-bold uppercase text-zinc-700 hover:text-[#7C3AED] transition">
+                            ← KEMBALI KE BERANDA
                         </a>
                     </div>
 

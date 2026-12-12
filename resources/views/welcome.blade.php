@@ -3,213 +3,337 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>SIKMA - Sistem Informasi Kemahasiswaan & Alumni</title>
+    <title>GRID — Graduate & Student Record Integrated Database</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased">
+<body class="bg-white text-black antialiased selection:bg-[#A3E635] selection:text-black">
 
-    <!-- 1. Navbar Sticky -->
-    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <a href="{{ url('/') }}" class="flex items-center space-x-3">
-                <div class="w-9 h-9 rounded-lg bg-blue-700 text-white font-bold flex items-center justify-center text-lg shadow-sm">
-                    S
-                </div>
-                <div>
-                    <span class="font-bold text-lg text-slate-900 tracking-tight">SIKMA</span>
-                    <span class="hidden sm:block text-[11px] text-slate-500 -mt-1">Sistem Informasi Kemahasiswaan & Alumni</span>
-                </div>
+    <!-- 1. Navbar -->
+    <nav class="sticky top-0 z-50 bg-white border-b-2 border-black">
+        <div class="max-w-7xl mx-auto flex items-stretch justify-between h-16">
+            <!-- Brand Block Hijau Lime -->
+            <a href="{{ url('/') }}" class="bg-[#A3E635] border-r-2 border-black px-6 flex items-center font-display text-xl tracking-tight text-black hover:bg-[#93d626] transition">
+                GRID
             </a>
 
-            <div class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-600">
-                <a href="#layanan" class="hover:text-blue-700 transition">Layanan Utama</a>
-                <a href="#galeri" class="hover:text-blue-700 transition">Fasilitas & Kegiatan</a>
-                <a href="#alur" class="hover:text-blue-700 transition">Alur Sistem</a>
+            <!-- Menu Tengah -->
+            <div class="hidden md:flex items-center space-x-8 font-mono-code text-xs font-bold tracking-wider uppercase">
+                <a href="#fitur" class="hover:text-[#7C3AED] transition">FITUR</a>
+                <a href="#fasilitas" class="hover:text-[#7C3AED] transition">FASILITAS</a>
+                <a href="#peran" class="hover:text-[#7C3AED] transition">PERAN</a>
+                <a href="#alur" class="hover:text-[#7C3AED] transition">ALUR SKPI</a>
             </div>
 
-            <div class="flex items-center space-x-3">
-                @auth
-                    <a href="{{ url('/dashboard') }}" class="px-4 py-2 bg-blue-700 text-white text-sm font-semibold rounded-lg hover:bg-blue-800 transition shadow-sm">
-                        Buka Dashboard
-                    </a>
-                @else
-                    <a href="{{ route('login') }}" class="px-4 py-2 text-sm font-semibold text-slate-700 hover:text-blue-700 transition">
-                        Masuk
-                    </a>
-                    @if (Route::has('register'))
-                        <a href="{{ route('register') }}" class="px-4 py-2 bg-blue-700 text-white text-sm font-semibold rounded-lg hover:bg-blue-800 transition shadow-sm">
-                            Daftar
-                        </a>
-                    @endif
-                @endauth
-            </div>
+            <!-- CTA Kanan Ungu -->
+            @auth
+                <a href="{{ url('/dashboard') }}" class="bg-[#7C3AED] hover:bg-[#6D28D9] text-white border-l-2 border-black px-6 flex items-center font-mono-code text-xs font-bold tracking-wider uppercase transition">
+                    BUKA DASHBOARD →
+                </a>
+            @else
+                <a href="{{ route('login') }}" class="bg-[#7C3AED] hover:bg-[#6D28D9] text-white border-l-2 border-black px-6 flex items-center font-mono-code text-xs font-bold tracking-wider uppercase transition">
+                    MASUK PORTAL →
+                </a>
+            @endauth
         </div>
     </nav>
 
-    <!-- 2. Hero Banner Utama -->
-    <section class="relative bg-slate-900 text-white overflow-hidden">
-        <img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1600&q=80"
-             alt="Gedung Fakultas Kampus"
-             class="absolute inset-0 w-full h-full object-cover opacity-30">
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-32">
-            <div class="max-w-2xl space-y-6">
-                <span class="inline-block px-3 py-1 text-xs font-semibold tracking-wider uppercase bg-blue-600/30 border border-blue-400/40 text-blue-200 rounded-full">
-                    Portal Terpadu Fakultas & Program Studi
-                </span>
-                <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-                    Rekam Jejak Prestasi Mahasiswa & Pemetaan Alumni
-                </h1>
-                <p class="text-base sm:text-lg text-slate-200 leading-relaxed">
-                    Kelola portofolio kegiatan kemahasiswaan, verifikasi poin keaktifan SKPI berbantuan lampiran ACC prodi, serta pelaporan Tracer Study alumni dalam satu platform terintegrasi.
-                </p>
-                <div class="flex flex-wrap gap-4 pt-2">
-                    <a href="{{ route('login') }}" class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg shadow transition">
-                        Masuk ke Portal SIKMA
-                    </a>
-                    <a href="#galeri" class="px-6 py-3 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-lg border border-white/20 backdrop-blur transition">
-                        Lihat Fasilitas & Kegiatan
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 3. Tiga Pilar Layanan Utama -->
-    <section id="layanan" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-14">
-            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Tiga Peran Terintegrasi</h2>
-            <p class="mt-3 text-slate-600 text-sm sm:text-base">Dirancang untuk menyederhanakan administrasi kemahasiswaan, validasi kegiatan, dan pendataan lulusan.</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div class="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
-                <div class="w-11 h-11 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-lg mb-5">
-                    01
-                </div>
-                <h3 class="text-lg font-bold text-slate-900">Portofolio & Poin SKPI</h3>
-                <p class="mt-2 text-sm text-slate-600 leading-relaxed">
-                    Mahasiswa mengajukan bukti lomba, kepengurusan organisasi, seminar, dan pengabdian masyarakat lengkap dengan lampiran ACC program studi.
-                </p>
-            </div>
-
-            <div class="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
-                <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-lg mb-5">
-                    02
-                </div>
-                <h3 class="text-lg font-bold text-slate-900">Verifikasi & Monitoring Admin</h3>
-                <p class="mt-2 text-sm text-slate-600 leading-relaxed">
-                    Staf kemahasiswaan memeriksa keabsahan berkas lampiran dan menyetujui pengajuan dengan perhitungan bobot poin keaktifan secara otomatis.
-                </p>
-            </div>
-
-            <div class="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
-                <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-lg mb-5">
-                    03
-                </div>
-                <h3 class="text-lg font-bold text-slate-900">Tracer Study Alumni</h3>
-                <p class="mt-2 text-sm text-slate-600 leading-relaxed">
-                    Alumni memperbarui riwayat pekerjaan, wirausaha, maupun studi lanjut sebagai bahan evaluasi kurikulum dan akreditasi program studi.
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- 4. Galeri Fasilitas & Kegiatan Mahasiswa -->
-    <section id="galeri" class="py-20 bg-white border-y border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
-                <div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-blue-700">Lingkungan Akademik</span>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Fasilitas & Kegiatan Mahasiswa</h2>
-                </div>
-                <p class="text-sm text-slate-600 max-w-md mt-3 md:mt-0">
-                    Dukungan laboratorium modern serta ekosistem organisasi dan kompetisi yang mendorong prestasi mahasiswa.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <!-- Kartu Foto 1 -->
-                <div class="group rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 shadow-sm">
-                    <div class="relative h-56 overflow-hidden">
-                        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80"
-                             alt="Laboratorium Rekayasa Perangkat Lunak"
-                             class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                        <span class="absolute top-3 left-3 px-3 py-1 bg-slate-900/80 text-white text-xs font-semibold rounded-full">
-                            Fasilitas Lab
-                        </span>
-                    </div>
-                    <div class="p-5">
-                        <h3 class="font-bold text-slate-900">Laboratorium Komputasi & Riset</h3>
-                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                            Fasilitas praktikum pemrograman, pengembangan sistem informasi, dan inkubasi proyek riset mahasiswa.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Kartu Foto 2 -->
-                <div class="group rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 shadow-sm">
-                    <div class="relative h-56 overflow-hidden">
-                        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80"
-                             alt="Kompetisi dan Kolaborasi Tim"
-                             class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                        <span class="absolute top-3 left-3 px-3 py-1 bg-blue-700/90 text-white text-xs font-semibold rounded-full">
-                            Prestasi & Lomba
-                        </span>
-                    </div>
-                    <div class="p-5">
-                        <h3 class="font-bold text-slate-900">Kompetisi Inovasi & Hackathon</h3>
-                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                            Partisipasi aktif delegasi mahasiswa dalam ajang kompetisi karya tulis ilmiah, UI/UX, dan rekayasa aplikasi tingkat nasional.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Kartu Foto 3 -->
-                <div class="group rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 shadow-sm">
-                    <div class="relative h-56 overflow-hidden">
-                        <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&q=80"
-                             alt="Seminar dan Pengabdian Masyarakat"
-                             class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                        <span class="absolute top-3 left-3 px-3 py-1 bg-emerald-700/90 text-white text-xs font-semibold rounded-full">
-                            Organisasi & Seminar
-                        </span>
-                    </div>
-                    <div class="p-5">
-                        <h3 class="font-bold text-slate-900">Himpunan & Seminar Akademik</h3>
-                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                            Kegiatan penguatan soft-skill, kepemimpinan organisasi kemahasiswaan, serta kuliah tamu bersama praktisi industri.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 5. CTA Penutup & Footer -->
-    <section id="alur" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="bg-blue-700 rounded-3xl p-8 sm:p-12 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-lg">
-            <div class="max-w-xl">
-                <h2 class="text-2xl sm:text-3xl font-bold">Siap Mengelola Data Akademik & Karier?</h2>
-                <p class="text-blue-100 text-sm sm:text-base mt-2">
-                    Masuk menggunakan akun mahasiswa, alumni, atau staf admin program studi untuk mengakses layanan SIKMA.
-                </p>
-            </div>
-            <a href="{{ route('login') }}" class="px-7 py-3.5 bg-white text-blue-700 font-bold text-sm rounded-xl hover:bg-blue-50 transition shrink-0 shadow">
-                Masuk Sekarang →
-            </a>
-        </div>
-    </section>
-
-    <footer class="bg-slate-900 text-slate-400 py-10 text-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <!-- 2. Hero Split Section -->
+    <section class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 border-b-2 border-black">
+        <!-- Kiri: Grid Putih + Typography -->
+        <div class="bg-grid-pattern p-8 sm:p-12 lg:p-14 border-b-2 lg:border-b-0 lg:border-r-2 border-black flex flex-col justify-between">
             <div>
-                <span class="font-bold text-white">SIKMA</span> — Sistem Informasi Kemahasiswaan & Alumni
+                <span class="inline-block bg-[#7C3AED] text-white border-2 border-black px-3 py-1 font-mono-code text-xs font-bold uppercase tracking-wider">
+                    PORTAL RESMI // GRID
+                </span>
+
+                <h1 class="mt-6 font-display text-4xl sm:text-5xl xl:text-6xl leading-[1.05] tracking-tight uppercase text-black">
+                    REKAM JEJAK<br>
+                    PRESTASI<br>
+                    & ALUMNI
+                </h1>
+
+                <p class="mt-6 text-base sm:text-lg text-zinc-700 max-w-md leading-relaxed">
+                    Platform digital terpadu untuk mencatat rekam jejak prestasi mahasiswa, verifikasi poin SKPI program studi, dan pemetaan karier alumni.
+                </p>
+
+                <div class="mt-8 flex flex-wrap gap-4">
+                    <a href="{{ route('login') }}" class="brutal-btn bg-[#A3E635] text-black px-5 py-3 font-mono-code text-xs font-extrabold uppercase tracking-wider inline-flex items-center gap-2">
+                        MASUK KE PORTAL <span>↗</span>
+                    </a>
+                    <a href="#fasilitas" class="brutal-btn bg-white text-black px-5 py-3 font-mono-code text-xs font-extrabold uppercase tracking-wider inline-flex items-center gap-2">
+                        CEK FASILITAS <span>↓</span>
+                    </a>
+                </div>
             </div>
-            <div class="text-xs text-slate-500">
-                © {{ date('Y') }} Program Studi • Tugas Besar Pemrograman Internet
+
+            <div class="mt-12 pt-6">
+                <p class="font-mono-code text-[11px] font-bold uppercase tracking-wider text-black mb-2">MODUL TERHUBUNG</p>
+                <div class="flex gap-2.5">
+                    <span class="w-9 h-9 border-2 border-black bg-[#7C3AED] text-white flex items-center justify-center font-mono-code text-xs font-bold">01</span>
+                    <span class="w-9 h-9 border-2 border-black bg-[#7C3AED] text-white flex items-center justify-center font-mono-code text-xs font-bold">02</span>
+                    <span class="w-9 h-9 border-2 border-black bg-[#7C3AED] text-white flex items-center justify-center font-mono-code text-xs font-bold">03</span>
+                    <span class="w-9 h-9 border-2 border-black bg-[#7C3AED] text-white flex items-center justify-center font-mono-code text-xs font-bold">04</span>
+                </div>
             </div>
+        </div>
+
+        <!-- Kanan: Panel Pink + Foto + Code Block Ungu -->
+        <div class="bg-[#FF7A9E] p-8 sm:p-12 flex flex-col justify-center items-center gap-6">
+            <div class="w-full max-w-md brutal-box-lg bg-white overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80"
+                     alt="Mahasiswa dan Alumni GRID"
+                     class="w-full h-56 sm:h-64 object-cover">
+            </div>
+
+            <div class="w-full max-w-md brutal-box-lg bg-[#7C3AED] p-5 text-white font-mono-code text-xs sm:text-sm leading-relaxed">
+                <p><span class="text-[#FF7A9E] font-bold">#include</span> <span class="text-[#FDE047]"><stdio.h></span></p>
+                <p class="mt-1"><span class="text-[#A3E635] font-bold">int</span> main() {</p>
+                <p class="pl-4">printf(<span class="text-[#FDE047]">"KEMAKOM JUARA\n"</span>);</p>
+                <p class="pl-4"><span class="text-[#A3E635] font-bold">return</span> 0;</p>
+                <p>}</p>
+                <div class="mt-3 pt-2.5 border-t border-white/25 flex items-center justify-between text-xs">
+                    <span class="text-purple-200">> Output:</span>
+                    <span class="bg-[#A3E635] text-black px-2 py-0.5 font-extrabold border border-black">KEMAKOM JUARA</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Strip Fitur Horizontal -->
+    <section id="fitur" class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-6 border-b-2 border-black">
+        <div class="bg-[#7C3AED] text-white p-5 border-b-2 md:border-b-0 border-r-2 border-black flex flex-col justify-between">
+            <span class="font-display text-lg uppercase">FITUR</span>
+            <span class="font-mono-code text-xs">→</span>
+        </div>
+        <div class="bg-zinc-100 p-5 border-b-2 md:border-b-0 border-r-2 border-black flex items-center justify-center font-mono-code text-xs font-extrabold uppercase text-center">
+            POIN SKPI
+        </div>
+        <div class="bg-zinc-100 p-5 border-b-2 md:border-b-0 border-r-2 border-black flex items-center justify-center font-mono-code text-xs font-extrabold uppercase text-center">
+            VERIFIKASI
+        </div>
+        <div class="bg-zinc-100 p-5 border-b-2 md:border-b-0 border-r-2 border-black flex items-center justify-center font-mono-code text-xs font-extrabold uppercase text-center">
+            TRACER STUDY
+        </div>
+        <div class="bg-zinc-100 p-5 border-r-2 border-black flex items-center justify-center font-mono-code text-xs font-extrabold uppercase text-center">
+            LAB RISET
+        </div>
+        <div class="bg-zinc-100 p-5 flex items-center justify-center font-mono-code text-xs font-extrabold uppercase text-center">
+            TRANSKRIP
+        </div>
+    </section>
+
+    <!-- 4. Fasilitas & Kegiatan + 3 Peran Utama -->
+    <section id="fasilitas" class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 border-b-2 border-black">
+        <!-- Kiri (7 kolom): Fasilitas & Kegiatan Interaktif -->
+        <div class="lg:col-span-7 p-8 sm:p-10 border-b-2 lg:border-b-0 lg:border-r-2 border-black bg-white"
+             x-data="fasilitasCarousel()"
+             @keydown.window.arrow-left="prev()"
+             @keydown.window.arrow-right="next()">
+
+            <!-- Header + Tombol < dan > -->
+            <div class="flex items-start justify-between gap-4">
+                <div>
+                    <h2 class="font-display text-2xl sm:text-3xl uppercase tracking-tight">FASILITAS & KEGIATAN</h2>
+                    <a href="{{ route('login') }}" class="mt-3 brutal-btn bg-white px-4 py-2 inline-block font-mono-code text-xs font-bold uppercase">
+                        LIHAT SEMUA KEGIATAN →
+                    </a>
+                </div>
+
+                <div class="flex items-center gap-2.5 shrink-0">
+                    <button type="button" @click="prev()" aria-label="Sebelumnya"
+                            style="width: 44px; height: 44px; min-width: 44px;"
+                            class="brutal-btn bg-[#FF7A9E] hover:bg-[#ff618b] flex items-center justify-center font-mono-code text-xl font-extrabold cursor-pointer select-none">
+                        <
+                    </button>
+                    <button type="button" @click="next()" aria-label="Berikutnya"
+                            style="width: 44px; height: 44px; min-width: 44px;"
+                            class="brutal-btn bg-[#FF7A9E] hover:bg-[#ff618b] flex items-center justify-center font-mono-code text-xl font-extrabold cursor-pointer select-none">
+                        >
+                    </button>
+                </div>
+            </div>
+
+            <!-- Kartu Highlight yang Berganti -->
+            <div class="mt-8 brutal-box-lg bg-white overflow-hidden">
+                <div class="bg-[#FF7A9E] p-4 border-b-2 border-black relative">
+                    <img :src="current.img" :alt="current.title"
+                         class="w-full h-64 object-cover border-2 border-black transition-opacity duration-200">
+                    <span class="absolute bottom-6 right-6 bg-[#7C3AED] text-white border-2 border-black px-3 py-1 font-mono-code text-[11px] font-bold uppercase"
+                          x-text="current.badge"></span>
+                </div>
+
+                <div class="p-6">
+                    <h3 class="font-display text-xl uppercase" x-text="current.title"></h3>
+                    <p class="mt-2 text-sm text-zinc-700 leading-relaxed min-h-[44px]" x-text="current.desc"></p>
+
+                    <div class="mt-4 flex flex-wrap gap-2">
+                        <template x-for="tag in current.tags" :key="tag">
+                            <span class="border-2 border-black px-2.5 py-1 font-mono-code text-[11px] font-bold uppercase bg-white" x-text="tag"></span>
+                        </template>
+                    </div>
+
+                    <div class="mt-5 flex flex-wrap items-center justify-between gap-4">
+                        <a href="{{ route('login') }}" class="brutal-btn bg-white px-4 py-2 inline-block font-mono-code text-xs font-extrabold uppercase">
+                            AJUKAN PRESTASI →
+                        </a>
+
+                        <!-- Dot Indikator Klik Langsung -->
+                        <div class="flex items-center gap-2">
+                            <template x-for="(item, idx) in items" :key="idx">
+                                <button type="button" @click="active = idx"
+                                        :style="active === idx ? 'width: 28px; height: 14px; background-color: #7C3AED;' : 'width: 14px; height: 14px; background-color: #ffffff;'"
+                                        class="border-2 border-black transition-all cursor-pointer"
+                                        :aria-label="'Slide ' + (idx + 1)"></button>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kanan (5 kolom): 3 Peran Utama (Lime Green) -->
+        <div id="peran" class="lg:col-span-5 bg-[#A3E635] p-8 sm:p-10 flex flex-col justify-between">
+            <div>
+                <h2 class="font-display text-2xl sm:text-3xl uppercase tracking-tight">3 PERAN UTAMA</h2>
+
+                <div class="mt-6 space-y-4">
+                    <div class="brutal-box bg-zinc-100 p-5">
+                        <p class="font-mono-code text-xs font-bold text-[#7C3AED] uppercase">MAHASISWA</p>
+                        <h3 class="mt-1 font-display text-base uppercase">PORTOFOLIO & POIN SKPI</h3>
+                    </div>
+
+                    <div class="brutal-box bg-zinc-100 p-5">
+                        <p class="font-mono-code text-xs font-bold text-[#7C3AED] uppercase">ADMIN PRODI</p>
+                        <h3 class="mt-1 font-display text-base uppercase">VERIFIKASI BERKAS ACC</h3>
+                    </div>
+
+                    <div class="brutal-box bg-zinc-100 p-5">
+                        <p class="font-mono-code text-xs font-bold text-[#7C3AED] uppercase">ALUMNI</p>
+                        <h3 class="mt-1 font-display text-base uppercase">TRACER STUDY & KARIER</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8">
+                <a href="{{ route('login') }}" class="brutal-btn bg-white w-full py-3.5 text-center block font-mono-code text-xs font-extrabold uppercase tracking-wider">
+                    PILIH AKSES MASUK →
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Alur SKPI + Banner CTA -->
+    <section id="alur" class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 border-b-2 border-black">
+        <!-- Strip Kiri Pink (2 kolom) -->
+        <div class="lg:col-span-2 bg-[#FF7A9E] p-6 border-b-2 lg:border-b-0 lg:border-r-2 border-black flex lg:flex-col justify-between">
+            <span class="font-display text-xl uppercase leading-tight">ALUR<br class="hidden lg:inline"> SKPI</span>
+            <span class="font-mono-code text-sm font-bold">→</span>
+        </div>
+
+        <!-- Tengah Langkah (6 kolom) -->
+        <div class="lg:col-span-6 bg-white p-8 sm:p-10 border-b-2 lg:border-b-0 lg:border-r-2 border-black space-y-6">
+            <div class="border-l-2 border-black pl-4">
+                <h3 class="font-bold text-base uppercase">01. UNGGAH BUKTI KEGIATAN</h3>
+                <p class="mt-1 text-sm text-zinc-600">Input nama kegiatan, kategori bobot poin, dan lampiran PDF/JPG surat ACC prodi.</p>
+            </div>
+
+            <div class="border-l-2 border-black pl-4">
+                <h3 class="font-bold text-base uppercase">02. VALIDASI ADMIN PRODI</h3>
+                <p class="mt-1 text-sm text-zinc-600">Admin memverifikasi keabsahan berkas; status berubah dari PENDING menjadi DISETUJUI.</p>
+            </div>
+
+            <div class="border-l-2 border-black pl-4">
+                <h3 class="font-bold text-base uppercase text-black">03. KALKULASI & PEMETAAN</h3>
+                <p class="mt-1 text-sm text-zinc-600">Poin terkunci di transkrip SKPI dan terhubung ke jaringan tracer study pasca-kelulusan.</p>
+            </div>
+
+            <div class="pt-2">
+                <a href="{{ route('login') }}" class="brutal-btn bg-white px-5 py-2.5 inline-block font-mono-code text-xs font-extrabold uppercase">
+                    BUKA DASHBOARD →
+                </a>
+            </div>
+        </div>
+
+        <!-- Kanan Ungu Grid (4 kolom) -->
+        <div class="lg:col-span-4 bg-violet-grid p-8 sm:p-10 text-white flex flex-col justify-center">
+            <h2 class="font-display text-2xl sm:text-3xl uppercase leading-tight">
+                MARI KELOLA DATA AKADEMIK & KARIER
+            </h2>
+            <div class="mt-6">
+                <a href="{{ route('login') }}" class="brutal-btn bg-white text-black px-6 py-3 inline-block font-mono-code text-xs font-extrabold uppercase">
+                    GAS MASUK →
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Footer -->
+    <footer class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12">
+        <div class="md:col-span-3 bg-[#A3E635] p-5 border-b-2 md:border-b-0 md:border-r-2 border-black font-display text-sm uppercase flex items-center">
+            GRID
+        </div>
+        <div class="md:col-span-6 bg-white p-5 border-b-2 md:border-b-0 md:border-r-2 border-black font-mono-code text-xs font-bold uppercase flex items-center justify-center text-center">
+            © {{ date('Y') }} GRID — DIREKTORAT KEMAHASISWAAN & ALUMNI
+        </div>
+        <div class="md:col-span-3 bg-white p-4 flex items-center justify-center gap-2">
+            <a href="{{ url('/') }}" class="w-9 h-9 border-2 border-black flex items-center justify-center hover:bg-[#A3E635] transition font-mono-code text-xs font-bold">H</a>
+            <a href="{{ route('login') }}" class="w-9 h-9 border-2 border-black flex items-center justify-center hover:bg-[#A3E635] transition font-mono-code text-xs font-bold">→</a>
+            <a href="{{ route('dashboard') }}" class="w-9 h-9 border-2 border-black flex items-center justify-center hover:bg-[#A3E635] transition font-mono-code text-xs font-bold">▦</a>
         </div>
     </footer>
 
+    <script>
+        function fasilitasCarousel() {
+            return {
+                active: 0,
+                items: [
+                    {
+                        title: 'KOMPETISI & HACKATHON NASIONAL',
+                        badge: 'PRESTASI // LOMBA',
+                        desc: 'Ajang adu cepat solusi teknologi nasional, Capture The Flag (CTF), dan competitive programming dengan bobot poin SKPI tertinggi.',
+                        img: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=900&q=80',
+                        tags: ['SKPI +30', 'HACKATHON', 'NASIONAL']
+                    },
+                    {
+                        title: 'LABORATORIUM KOMPUTASI & RISET AI',
+                        badge: 'FASILITAS // LAB',
+                        desc: 'Ruang kerja riset terapan, rekayasa perangkat lunak, dan pengembangan sistem cerdas untuk mendukung skripsi maupun proyek kolaborasi dosen.',
+                        img: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=900&q=80',
+                        tags: ['FASILITAS LAB', 'RISET AI', 'SOFTWARE']
+                    },
+                    {
+                        title: 'KEPENGURUSAN HIMPUNAN (KEMAKOM)',
+                        badge: 'ORGANISASI // KAMPUS',
+                        desc: 'Wadah kepemimpinan mahasiswa Ilmu Komputer dalam merancang program kerja, pelatihan teknis, dan kepanitiaan skala fakultas maupun nasional.',
+                        img: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=900&q=80',
+                        tags: ['SKPI +20', 'KEMAKOM', 'LEADERSHIP']
+                    },
+                    {
+                        title: 'SEMINAR TEKNOLOGI & TECH TALK ALUMNI',
+                        badge: 'SEMINAR // NETWORKING',
+                        desc: 'Sesi berbagi pengalaman karier, bedah arsitektur software, dan persiapan masuk industri teknologi langsung bersama para alumni.',
+                        img: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80',
+                        tags: ['SKPI +15', 'TECH TALK', 'ALUMNI']
+                    },
+                    {
+                        title: 'PENGABDIAN MASYARAKAT & DESA DIGITAL',
+                        badge: 'PENGABDIAN // SOSIAL',
+                        desc: 'Implementasi sistem informasi, pelatihan literasi digital, dan pendampingan transformasi teknologi bagi UMKM serta sekolah binaan.',
+                        img: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=900&q=80',
+                        tags: ['SKPI +25', 'PENGABDIAN', 'DAMPAK NYATA']
+                    }
+                ],
+                get current() {
+                    return this.items[this.active];
+                },
+                next() {
+                    this.active = (this.active + 1) % this.items.length;
+                },
+                prev() {
+                    this.active = (this.active - 1 + this.items.length) % this.items.length;
+                }
+            }
+        }
+    </script>
 </body>
 </html>
