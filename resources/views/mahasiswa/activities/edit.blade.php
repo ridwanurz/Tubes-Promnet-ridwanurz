@@ -3,7 +3,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
                 <span class="inline-block bg-black text-white px-2.5 py-0.5 font-mono-code text-[11px] font-bold uppercase tracking-wider mb-1">
-                    MAHASISWA // FORM EDIT
+                    FORM EDIT
                 </span>
                 <h2 class="font-display text-2xl sm:text-3xl uppercase tracking-tight text-black">
                     EDIT PENGAJUAN KEGIATAN
