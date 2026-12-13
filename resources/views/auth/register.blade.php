@@ -2,18 +2,45 @@
     <!-- Header Form -->
     <div class="mb-6 pb-4 border-b-2 border-black">
         <span class="inline-block bg-[#F7F796] text-black border-2 border-black px-2.5 py-0.5 font-mono-code text-[10px] font-extrabold uppercase tracking-wider mb-2">
-            REGISTRASI // AKUN BARU
+            REGISTRASI AKUN BARU
         </span>
         <h2 class="font-display text-2xl uppercase tracking-tight text-black">
             DAFTAR AKUN GRID
         </h2>
         <p class="mt-1 font-mono-code text-xs text-zinc-600">
-            Lengkapi data di bawah ini untuk membuat akun portal SIKMA.
+            Lengkapi data di bawah ini untuk membuat akun portal GRID.
         </p>
     </div>
 
     <form method="POST" action="{{ route('register') }}" class="space-y-4">
         @csrf
+
+        <!-- Pilihan Role (Mahasiswa / Alumni) -->
+        <div>
+            <label for="role" class="block font-mono-code text-xs font-extrabold uppercase tracking-wider text-black mb-2">
+                DAFTAR SEBAGAI
+            </label>
+            <select
+                id="role"
+                name="role"
+                required
+                class="w-full bg-white border-2 border-black px-4 py-3 text-sm font-bold text-black focus:outline-none focus:bg-[#F7F796]/30 focus:shadow-[4px_4px_0px_#000] transition cursor-pointer"
+            >
+                <option value="mahasiswa" {{ old('role') === 'mahasiswa' ? 'selected' : '' }}>
+                    MAHASISWA AKTIF
+                </option>
+                <option value="alumni" {{ old('role') === 'alumni' ? 'selected' : '' }}>
+                    ALUMNI
+                </option>
+            </select>
+            @if ($errors->get('role'))
+                <ul class="mt-2 font-mono-code text-xs font-bold text-red-600 space-y-1">
+                    @foreach ((array) $errors->get('role') as $message)
+                        <li>{{ $message }}</li>
+                    @endforeach
+                </ul>
+            @endif
+        </div>
 
         <!-- Name -->
         <div>

@@ -2,7 +2,7 @@
     <!-- Header Form -->
     <div class="mb-6 pb-4 border-b-2 border-black">
         <span class="inline-block bg-[#F7F796] text-black border-2 border-black px-2.5 py-0.5 font-mono-code text-[10px] font-extrabold uppercase tracking-wider mb-2">
-            KEAMANAN // AREA TERPROTEKSI
+            AREA TERPROTEKSI
         </span>
         <h2 class="font-display text-2xl uppercase tracking-tight text-black">
             KONFIRMASI KATA SANDI

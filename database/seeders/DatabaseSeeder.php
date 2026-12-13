@@ -9,25 +9,34 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        User::factory()->create([
-            'name' => 'Admin SIKMA',
-            'email' => 'admin@sikma.test',
-            'role' => 'admin',
-            'password' => bcrypt('password'),
-        ]);
+        User::updateOrCreate(
+            ['email' => 'admin@grid.test'],
+            [
+                'name' => 'Admin Grid',
+                'role' => 'admin',
+                'password' => '1234567',
+                'email_verified_at' => now(),
+            ]
+        );
 
-        User::factory()->create([
-            'name' => 'Ridwan Mahasiswa',
-            'email' => 'mahasiswa@sikma.test',
-            'role' => 'mahasiswa',
-            'password' => bcrypt('password'),
-        ]);
+        User::updateOrCreate(
+            ['email' => 'mahasiswa@grid.test'],
+            [
+                'name' => 'Ridwan Nur',
+                'role' => 'mahasiswa',
+                'password' => '1234567',
+                'email_verified_at' => now(),
+            ]
+        );
 
-        User::factory()->create([
-            'name' => 'Alumni SIKMA',
-            'email' => 'alumni@sikma.test',
-            'role' => 'alumni',
-            'password' => bcrypt('password'),
-        ]);
+        User::updateOrCreate(
+            ['email' => 'alumni@grid.test'],
+            [
+                'name' => 'Alumni Kemakom',
+                'role' => 'alumni',
+                'password' => '1234567',
+                'email_verified_at' => now(),
+            ]
+        );
     }
 }

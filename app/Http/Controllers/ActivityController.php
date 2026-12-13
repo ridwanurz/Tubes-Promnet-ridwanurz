@@ -25,13 +25,28 @@ class ActivityController extends Controller
             'category' => 'required|in:Lomba / Prestasi,Organisasi,Seminar / Workshop,Pengabdian Masyarakat',
             'activity_date' => 'required|date',
             'description' => 'nullable|string',
-            'attachment' => 'required|file|mimes:pdf,jpg,jpeg,png|max:2048',
+            'attachment' => 'required|file|mimes:pdf,jpg,jpeg,png|max:5120',
         ]);
 
-        if ($request->hasFile('attachment')) {
-            $validated['attachment'] = $request->file('attachment')->store('attachments', 'public');
+        if (! $request->hasFile('attachment')) {
+            return back()
+                ->withInput()
+                ->withErrors(['attachment' => 'File tidak diterima server. Pastikan tag <form> di Blade memiliki atribut enctype="multipart/form-data".']);
         }
 
+        $file = $request->file('attachment');
+
+        if (! $file->isValid()) {
+            return back()
+                ->withInput()
+                ->withErrors(['attachment' => 'Upload gagal: ' . $file->getErrorMessage()]);
+        }
+
+        $filename = time() . '_' . preg_replace('/[^A-Za-z0-9\.\-_]/', '_', $file->getClientOriginalName());
+        $path = 'attachments/' . $filename;
+
+        Storage::disk('public')->put($path, file_get_contents($file->getPathname()));
+        $validated['attachment'] = $path;
         $validated['user_id'] = auth()->id();
 
         Activity::create($validated);
@@ -56,14 +71,29 @@ class ActivityController extends Controller
             'category' => 'required|in:Lomba / Prestasi,Organisasi,Seminar / Workshop,Pengabdian Masyarakat',
             'activity_date' => 'required|date',
             'description' => 'nullable|string',
-            'attachment' => 'nullable|file|mimes:pdf,jpg,jpeg,png|max:2048',
+            'attachment' => 'nullable|file|mimes:pdf,jpg,jpeg,png|max:5120',
         ]);
 
+        unset($validated['attachment']);
+
         if ($request->hasFile('attachment')) {
+            $file = $request->file('attachment');
+
+            if (! $file->isValid()) {
+                return back()
+                    ->withInput()
+                    ->withErrors(['attachment' => 'Upload gagal: ' . $file->getErrorMessage()]);
+            }
+
             if ($activity->attachment) {
                 Storage::disk('public')->delete($activity->attachment);
             }
-            $validated['attachment'] = $request->file('attachment')->store('attachments', 'public');
+
+            $filename = time() . '_' . preg_replace('/[^A-Za-z0-9\.\-_]/', '_', $file->getClientOriginalName());
+            $path = 'attachments/' . $filename;
+
+            Storage::disk('public')->put($path, file_get_contents($file->getPathname()));
+            $validated['attachment'] = $path;
         }
 
         $activity->update($validated);

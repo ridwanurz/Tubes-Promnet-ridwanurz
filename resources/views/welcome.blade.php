@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>GRID — Graduate & Student Record Integrated Database</title>
+    <title>GRID - Graduate & Student Record Integrated Database</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-white text-black antialiased selection:bg-[#A3E635] selection:text-black">
@@ -88,11 +88,12 @@
         </div>
 
         <!-- Kanan: Panel Pink + Foto + Code Block Ungu -->
-        <div class="bg-[#FF7A9E] p-8 sm:p-12 flex flex-col justify-center items-center gap-6">
-            <div class="w-full max-w-md brutal-box-lg bg-white overflow-hidden">
-                <img :src="current.img" :alt="current.alt"
-                    class="w-full h-64 object-cover border-2 border-black transition-opacity duration-200">
-            </div>
+    <div class="bg-[#FF7A9E] p-8 sm:p-12 flex flex-col justify-center items-center gap-6">
+        <div class="w-full max-w-md brutal-box-lg bg-white overflow-hidden">
+            <img src="{{ asset('images/grid-hero.jpg') }}"
+                 alt="Banner GRID"
+                 class="w-full h-64 object-cover border-2 border-black transition-opacity duration-200">
+        </div>
 
             <div class="w-full max-w-md brutal-box-lg bg-[#7C3AED] p-5 text-white font-mono-code text-xs sm:text-sm leading-relaxed">
                 <p><span class="text-[#FF7A9E] font-bold">#include</span> <span class="text-[#FDE047]"><stdio.h></span></p>

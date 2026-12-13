@@ -2,7 +2,7 @@
     <!-- Header Form -->
     <div class="mb-6 pb-4 border-b-2 border-black">
         <span class="inline-block bg-[#A3E635] text-black border-2 border-black px-2.5 py-0.5 font-mono-code text-[10px] font-extrabold uppercase tracking-wider mb-2">
-            AKTIVASI // VERIFIKASI EMAIL
+            AKTIVASI VERIFIKASI EMAIL
         </span>
         <h2 class="font-display text-2xl uppercase tracking-tight text-black">
             CEK KOTAK MASUK EMAIL

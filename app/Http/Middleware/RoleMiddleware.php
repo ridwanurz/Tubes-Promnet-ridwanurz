@@ -8,12 +8,12 @@ use Symfony\Component\HttpFoundation\Response;
 
 class RoleMiddleware
 {
-    public function handle(Request $request, Closure $next, string ...$roles): Response
-    {
-        if (! $request->user() || ! in_array($request->user()->role, $roles)) {
-            abort(403, 'Anda tidak memiliki hak akses ke halaman ini.');
-        }
-
-        return $next($request);
+public function handle(Request $request, Closure $next, string $role): Response
+{
+    if (! $request->user() || strtolower(trim($request->user()->role)) !== strtolower(trim($role))) {
+        abort(403, 'Akses ditolak.');
     }
+
+    return $next($request);
+}
 }
