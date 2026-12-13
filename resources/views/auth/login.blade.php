@@ -1,47 +1,110 @@
 <x-guest-layout>
-    <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
+    <!-- Header Form -->
+    <div class="mb-6 pb-4 border-b-2 border-black">
+        <span class="inline-block bg-[#A3E635] text-black border-2 border-black px-2.5 py-0.5 font-mono-code text-[10px] font-extrabold uppercase tracking-wider mb-2">
+            OTENTIKASI // PORTAL GRID
+        </span>
+        <h2 class="font-display text-2xl uppercase tracking-tight text-black">
+            MASUK KE AKUN
+        </h2>
+        <p class="mt-1 font-mono-code text-xs text-zinc-600">
+            Gunakan email dan kata sandi terdaftar untuk mengakses dashboard.
+        </p>
+    </div>
 
-    <form method="POST" action="{{ route('login') }}">
+    <!-- Session Status -->
+    @if (session('status'))
+        <div class="mb-5 bg-[#A3E635] border-2 border-black px-4 py-3 font-mono-code text-xs font-bold text-black">
+            {{ session('status') }}
+        </div>
+    @endif
+
+    <form method="POST" action="{{ route('login') }}" class="space-y-5">
         @csrf
 
         <!-- Email Address -->
         <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+            <label for="email" class="block font-mono-code text-xs font-extrabold uppercase tracking-wider text-black mb-2">
+                ALAMAT EMAIL
+            </label>
+            <input
+                id="email"
+                type="email"
+                name="email"
+                value="{{ old('email') }}"
+                required
+                autofocus
+                autocomplete="username"
+                placeholder="nama@email.com"
+                class="w-full bg-white border-2 border-black px-4 py-3 text-sm font-medium text-black focus:outline-none focus:bg-[#F7F796]/30 focus:shadow-[4px_4px_0px_#000] transition"
+            />
+            @if ($errors->get('email'))
+                <ul class="mt-2 font-mono-code text-xs font-bold text-red-600 space-y-1">
+                    @foreach ((array) $errors->get('email') as $message)
+                        <li>{{ $message }}</li>
+                    @endforeach
+                </ul>
+            @endif
         </div>
 
         <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
-
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
-
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
-
-        <!-- Remember Me -->
-        <div class="block mt-4">
-            <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500" name="remember">
-                <span class="ms-2 text-sm text-gray-600">{{ __('Remember me') }}</span>
+        <div>
+            <label for="password" class="block font-mono-code text-xs font-extrabold uppercase tracking-wider text-black mb-2">
+                KATA SANDI
             </label>
+            <input
+                id="password"
+                type="password"
+                name="password"
+                required
+                autocomplete="current-password"
+                placeholder="••••••••"
+                class="w-full bg-white border-2 border-black px-4 py-3 text-sm font-medium text-black focus:outline-none focus:bg-[#F7F796]/30 focus:shadow-[4px_4px_0px_#000] transition"
+            />
+            @if ($errors->get('password'))
+                <ul class="mt-2 font-mono-code text-xs font-bold text-red-600 space-y-1">
+                    @foreach ((array) $errors->get('password') as $message)
+                        <li>{{ $message }}</li>
+                    @endforeach
+                </ul>
+            @endif
         </div>
 
-        <div class="flex items-center justify-end mt-4">
+        <!-- Remember Me & Forgot Password -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="remember_me" class="inline-flex items-center cursor-pointer">
+                <input
+                    id="remember_me"
+                    type="checkbox"
+                    name="remember"
+                    class="w-4 h-4 border-2 border-black text-[#7C3AED] focus:ring-0 focus:ring-offset-0"
+                >
+                <span class="ms-2 font-mono-code text-xs font-bold text-black">INGAT SAYA</span>
+            </label>
+
             @if (Route::has('password.request'))
-                <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('password.request') }}">
-                    {{ __('Forgot your password?') }}
+                <a href="{{ route('password.request') }}"
+                   class="font-mono-code text-xs font-extrabold uppercase underline text-black hover:text-[#7C3AED]">
+                    LUPA PASSWORD?
                 </a>
             @endif
-
-            <x-primary-button class="ms-3">
-                {{ __('Log in') }}
-            </x-primary-button>
         </div>
+
+        <!-- Submit Button -->
+        <div class="pt-2">
+            <button type="submit"
+                    class="w-full brutal-btn bg-[#7C3AED] hover:bg-[#6D28D9] text-white py-3.5 px-6 font-mono-code text-xs font-extrabold uppercase tracking-wider cursor-pointer">
+                MASUK SEKARANG →
+            </button>
+        </div>
+
+        @if (Route::has('register'))
+            <div class="pt-4 border-t-2 border-black text-center font-mono-code text-xs text-zinc-700">
+                Belum punya akun?
+                <a href="{{ route('register') }}" class="font-extrabold uppercase underline text-black hover:text-[#7C3AED] ml-1">
+                    DAFTAR DI SINI
+                </a>
+            </div>
+        @endif
     </form>
 </x-guest-layout>
